@@ -717,14 +717,16 @@ function exito(r,cli,pago,obs){
 var ESTADO={POR_APROBAR:'Por aprobar',APROBADO:'Aprobado',RECHAZADO:'Rechazado',ANULADO:'Anulado'};
 var LISTAS={1:'Precio Distribuidor',2:'Lista 1',3:'Lista 2',4:'Lista 3',5:'Precio Detal'};
 function hoja(titulo,html){HOJA='otra';$('#stit').textContent=titulo;$('#cuerpo').innerHTML=html;mostrarHoja()}
-var VERSION_CAT='2026.12.1',ACT_PEND=false,ACT_T=0;
+var VERSION_CAT='2026.12.2',ACT_PEND=false,ACT_T=0;
 /* ¿Hay una versión nueva del catálogo en GitHub? Solo se avisa a quien está en modo asesor (botón Actualizar con un punto). */
+/* Compara por números: como texto, «2026.12.10» parecía anterior a «2026.12.9». */
+function verNum(v){var a=String(v).split('.').map(Number);return (a[0]||0)*1e8+(a[1]||0)*1e4+(a[2]||0)}
 function revisarActualizacion(forzar){
   if(ACT_PEND||navigator.onLine===false||(!forzar&&Date.now()-ACT_T<600000))return;
   ACT_T=Date.now();
   fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var m=/VERSION_CAT='([^']+)'/.exec(t);
-    if(m&&m[1]!==VERSION_CAT&&m[1]>VERSION_CAT){ACT_PEND=true;barraVend();aviso('Hay una versión nueva del catálogo. Toca «Actualizar» en tu barra.')}
+    if(m&&verNum(m[1])>verNum(VERSION_CAT)){ACT_PEND=true;barraVend();aviso('Hay una versión nueva del catálogo. Toca «Actualizar» en tu barra.')}
   }).catch(function(){});
 }
 var INSTALADA=false;
