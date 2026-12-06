@@ -691,7 +691,9 @@ function textoWsp(r,cli,pago,obs){
   t+='*Cliente*\nNombre: '+cli.cliente+'\nNegocio: '+cli.negocio+'\nAtiende/recibe: '+cli.recibe+'\nCédula/NIT: '+cli.cedula_nit+'\nTeléfono: '+cli.telefono+'\nDirección: '+cli.direccion+'\nCiudad/barrio: '+cli.ciudad_barrio+'\nForma de pago: '+pago+'\n';
   if(obs)t+='Observaciones: '+obs+'\n';
   t+='\n*Productos*\n';
-  r.lineas.forEach(function(l){t+='• '+l.cantidad+' × '+l.nombre+(l.tono?' ('+l.tono+')':'')+' · '+(l.unidad_venta==='caja'?'Caja x'+l.por_caja:'Unidad')+' · '+cop(l.precio)+' = '+cop(l.subtotal)+'\n'});
+  var orden=(CAT&&CAT.marcas||[]).map(function(m){return m.marca}),rg=function(m){var i=orden.indexOf(m);return i<0?999:i},gs={};
+  r.lineas.forEach(function(l){var m=l.marca||'Otros';(gs[m]=gs[m]||[]).push(l)});
+  Object.keys(gs).sort(function(a,b){return rg(a)-rg(b)}).forEach(function(m){t+='\n*'+m+'*\n';gs[m].forEach(function(l){t+='• '+l.cantidad+' × '+l.nombre+(l.tono?' ('+l.tono+')':'')+' · '+(l.unidad_venta==='caja'?'Caja x'+l.por_caja:'Unidad')+' · '+cop(l.precio)+' = '+cop(l.subtotal)+'\n'})});
   return t+'\n*Total de referencia: '+cop(r.total)+'* (IVA incluido)';
 }
 function exito(r,cli,pago,obs){
@@ -717,7 +719,7 @@ function exito(r,cli,pago,obs){
 var ESTADO={POR_APROBAR:'Por aprobar',APROBADO:'Aprobado',RECHAZADO:'Rechazado',ANULADO:'Anulado'};
 var LISTAS={1:'Precio Distribuidor',2:'Lista 1',3:'Lista 2',4:'Lista 3',5:'Precio Detal'};
 function hoja(titulo,html){HOJA='otra';$('#stit').textContent=titulo;$('#cuerpo').innerHTML=html;mostrarHoja()}
-var VERSION_CAT='2026.12.2',ACT_PEND=false,ACT_T=0;
+var VERSION_CAT='2026.12.3',ACT_PEND=false,ACT_T=0;
 /* ¿Hay una versión nueva del catálogo en GitHub? Solo se avisa a quien está en modo asesor (botón Actualizar con un punto). */
 /* Compara por números: como texto, «2026.12.10» parecía anterior a «2026.12.9». */
 function verNum(v){var a=String(v).split('.').map(Number);return (a[0]||0)*1e8+(a[1]||0)*1e4+(a[2]||0)}
