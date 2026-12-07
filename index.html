@@ -73,9 +73,9 @@ header{background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top,0px)
 .hd .logo{display:block;height:46px;width:auto;flex:none}
 .hd .tt{margin-left:auto;text-align:right}
 .hd small{display:block;color:#b9b1a0;font:400 12px/1.3 var(--body);margin-top:2px}
-.hd .tg{display:none}
-.hd .who{color:var(--gold);font-weight:500}
-@media(min-width:600px){.hd{padding-block:16px;gap:16px}.hd .logo{height:58px}.mark{width:52px;height:52px;font-size:20px}.hd .tg{display:block}.hd small{font-size:13px}}
+.hd .who{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--gold);font:500 13px var(--body);min-height:44px;padding:0 4px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hd .who[hidden]{display:none}.hd .who svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;flex:none}
+@media(min-width:600px){.hd{padding-block:16px;gap:16px}.hd .logo{height:58px}.mark{width:52px;height:52px;font-size:20px}.hd small{font-size:13px}}
 /* Barra de búsqueda y marcas: se queda arriba al deslizar; en celular se esconde al bajar y reaparece al subir */
 .tb{position:sticky;top:var(--vbh);z-index:12;background:rgba(250,247,241,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:transform .25s var(--ease)}
 .tb.oculta{transform:translateY(-100%)}
@@ -107,13 +107,15 @@ button.chip.filtrar{gap:7px;border-color:var(--ink);font-weight:600}.chip.filtra
 button.chip{font-family:inherit;cursor:pointer;touch-action:manipulation}.chip[hidden]{display:none}
 .chip.tipo{background:transparent;font-size:13px;padding:0 14px}.chip.tipo.on{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
 @media(pointer:coarse){.chip.tipo{min-height:44px}}
-@media(min-width:900px){.tbi{flex-direction:row;align-items:center;gap:20px}.tbi{flex-wrap:wrap}.search{order:0;width:340px;flex:none}.chips{flex:1}.chips.tipos{order:2;flex:0 0 100%}.tb.oculta{transform:none}}
+@media(min-width:900px){.search{width:min(460px,100%);align-self:flex-end}.chips{flex-wrap:wrap;overflow:visible}.tb.oculta{transform:none}}
+@media(max-width:899px){.chips.izq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}.chips.der{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}.chips.izq.der{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent)}}
 /* Banners */
 .banners{margin-top:14px;position:relative}
 .bn-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r)}
 .bn-track::-webkit-scrollbar{display:none}
 .bn{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-height:clamp(120px,24vw,250px);border-radius:var(--r);background:linear-gradient(135deg,#111 0%,#2b2415 60%,#6b5420 100%);color:#fff;display:flex;align-items:flex-end;padding:clamp(16px,3vw,34px);position:relative;overflow:hidden}
 .bn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.bn img.lista{opacity:1}
+.bn em{display:table;margin-bottom:8px;font:600 12px var(--body);font-style:normal;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:#111;border-radius:99px;padding:4px 12px;text-shadow:none}
 .bn span{position:relative;font:600 clamp(20px,4.6vw,36px)/1.15 var(--disp);max-width:24ch;text-shadow:0 1px 12px rgba(0,0,0,.45);text-wrap:balance}
 .dots{display:flex;gap:2px;justify-content:center;align-items:center;margin-top:4px}
 .dots .dot{border:0;background:none;padding:0 4px;min-width:20px;min-height:32px;display:grid;place-items:center}
@@ -125,7 +127,8 @@ button.chip{font-family:inherit;cursor:pointer;touch-action:manipulation}.chip[h
 section.marca{padding-top:26px;scroll-margin-top:calc(var(--vbh) + 14px)}
 @media(min-width:900px){section.marca{padding-top:36px;scroll-margin-top:calc(var(--vbh) + var(--tbh) + 14px)}}
 .mh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.mh .mlogo{height:46px;width:auto;max-width:150px;object-fit:contain;flex:none}.mh .mlogo+.mark{display:none}
+.mh .mlogo{height:54px;width:auto;max-width:170px;object-fit:contain;flex:none}.mh .mlogo+.mark{display:none}
+.mh .mlogo~div h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.mh .imp{display:none}.mh .mlogo~div .imp{display:inline-block;margin-right:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
 .mh .mark{width:40px;height:40px;font-size:14px;border-color:var(--ink);color:var(--ink)}
 .mh h2{margin:0;font:600 clamp(22px,5.4vw,30px)/1.1 var(--disp)}
 .mh p{margin:2px 0 0;color:var(--mut);font-size:13px}
@@ -243,20 +246,40 @@ footer{margin-top:44px;padding-block:28px;color:var(--mut);font-size:13px;text-a
 .err{min-height:60vh;min-height:60dvh;display:grid;place-items:center;text-align:center;padding:24px}
 .err h2{font:600 28px var(--disp);margin:0 0 8px}
 /* Modo asesor */
-.vbar{background:#1c1a15;color:#fff;position:sticky;top:0;z-index:15}
-.vb{display:flex;gap:8px;align-items:center;padding-block:8px;font-size:14px}
-.vb span{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vb i{font-style:normal;color:#b9b1a0}
-@media(max-width:439px){.vb i{display:none}.vb{gap:6px}.vb button{padding:0 12px}}
-.vb button.hay{border-color:var(--gold);color:#fff}.dotv{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:middle}
-.vb2{padding-top:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.vb2::-webkit-scrollbar{display:none}.vb2 button{flex:none}
+.vbar{background:#1c1a15;color:#fff;position:sticky;top:0;z-index:15;border-bottom:2px solid var(--gold)}
+.vbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vb{display:flex;gap:10px;align-items:center;padding-top:8px}
+.vav{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#111;font-weight:700;display:grid;place-items:center;flex:none}
+.vnom{margin-right:auto;min-width:0;line-height:1.2}.vnom i{display:block;font-style:normal;color:#b9b1a0;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.vnom b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb button,.vmenu button{border:1.5px solid #3a3426;background:#26231b;color:var(--gold);font-family:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.vb .vsal{display:inline-flex;align-items:center;gap:7px;border-radius:99px;min-height:44px;padding:0 14px;font-size:13px}.vsal svg{width:18px!important;height:18px!important}
+.vmenu{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding-block:8px}
+.vmenu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;min-height:58px;padding:6px 2px;font-size:11.5px;line-height:1.15;color:#f1e7cc}
+.vmenu button{position:relative}.dotv{position:absolute;top:7px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.vmenu button svg{color:var(--gold)}.vmenu button.hay{border-color:var(--gold);background:#3a3220}
+@media(min-width:700px){.vmenu{grid-auto-columns:minmax(0,170px);justify-content:start;gap:10px}.vmenu button{flex-direction:row;gap:9px;font-size:13.5px;min-height:46px}}
+@media(max-width:359px){.vmenu button{font-size:10.5px}.vsal span{display:none}}
+.lock{position:fixed;inset:0;z-index:95;background:rgba(17,17,17,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;overflow-y:auto;color:#fff}
+.lock-c{position:relative;width:100%;max-width:340px;margin:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;outline:none}
+.lock button{font-family:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lock-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #4a4436;background:none;color:#fff;font-size:16px}
+.lock-av{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#111;font-weight:700;font-size:26px;display:grid;place-items:center;margin:14px auto 10px}
+.lock-t{font:600 22px var(--disp)}.lock-s{color:#b9b1a0;font-size:14px}
+.lock-p{display:flex;justify-content:center;gap:14px;margin:18px 0 6px;min-height:14px}.lock-p i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold)}.lock-p i.on{background:var(--gold)}
+.lock-e{min-height:40px;font-size:14px;color:#f3c4bd;display:flex;align-items:center;justify-content:center}
+.lock-k{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:14px 22px}
+.lock-k button{width:72px;height:72px;border-radius:50%;border:0;background:#2b2820;color:#fff;font-size:28px;font-weight:500;transition:transform .1s,background .1s}
+.lock-k button:active{transform:scale(.94);background:#4a4332}.lock-k .aux{background:none;font-size:24px}.lock-k .ok{background:var(--gold);color:#111}.lock-k .ok:disabled{opacity:.3;cursor:default}
+.lock button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.lock.espera .lock-k{opacity:.5}
+.lock.mal .lock-p{animation:tiembla .35s}@keyframes tiembla{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@media(max-height:640px){.lock-av{display:none}.lock-k{grid-template-columns:repeat(3,62px);gap:10px 20px}.lock-k button{width:62px;height:62px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.lock.mal .lock-p{animation:none}}
 .est-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.est-h h3{margin:0;font:600 20px var(--serif,Georgia,serif)}
 .meta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
 .meta .big{font:600 28px var(--serif,Georgia,serif)}.meta .of{color:var(--mut);font-size:14px}
 .pbar{height:12px;background:var(--line);border-radius:99px;margin:12px 0 8px;position:relative;overflow:hidden}.pbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .6s}.pbar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55}
 .kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kp>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.kp b{display:block;font:600 20px var(--serif,Georgia,serif)}.kp span{color:var(--mut);font-size:13px}
 .rank{margin-top:14px}.rank h4{margin:0 0 6px;font-size:15px}.rank .it{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.rank .it:last-child{border:0}
-.vb button{border:1.5px solid #3a3426;background:transparent;color:var(--gold);border-radius:99px;padding:0 14px;font-weight:600;font-size:13px;min-height:40px}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
 .p-POR_APROBAR{background:#fff1cc;color:#7d5700}.p-APROBADO{background:#dff3e4;color:var(--ok)}.p-RECHAZADO,.p-ANULADO{background:#f4dddb;color:var(--bad)}
 .mp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
@@ -293,14 +316,14 @@ footer{margin-top:44px;padding-block:28px;color:var(--mut);font-size:13px;text-a
 <a class="skip" href="#app">Saltar al catálogo</a>
 <header><div class="wrap hd">
   <img class="logo" src="img/marca/logo-dorado.svg" alt="Distrisander Cosméticos" width="165" height="46">
-  <div class="tt"><h1 id="nombre" class="sr">Distrisander Cosméticos</h1><small class="tg">Calidez · Belleza natural · Frescura</small><small class="who" id="who" hidden></small></div>
+  <div class="tt"><h1 id="nombre" class="sr">Distrisander Cosméticos</h1><button type="button" class="who" id="who" hidden></button></div>
 </div></header>
 
 <div class="cinta" id="cinta" role="note" hidden></div>
 <div class="vbar" id="vbar" hidden></div>
 <div class="tb" id="tb" hidden></div>
 <main class="wrap" id="app" tabindex="-1"><div class="grid" style="margin-top:22px"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></main>
-<footer><div class="wrap">Distrisander Cosméticos · Bucaramanga · Precios con IVA incluido<div class="flinks"><button class="lnk" id="instalar" type="button">Instalar en tu celular</button><button class="lnk" id="soyAsesor" type="button">Soy asesor de Distrisander</button></div></div></footer>
+<footer><div class="wrap">Distrisander Cosméticos · Bucaramanga · Precios con IVA incluido<div class="flinks"><button class="lnk" id="instalar" type="button">Instalar en tu celular</button></div></div></footer>
 <div class="aviso" id="aviso" role="status"></div>
 
 <div class="fab" id="fab"><div class="in"><button id="fabBtn" type="button" aria-live="polite"><span class="fl"><span id="fabN">0 productos</span><small id="fabS"></small></span><em id="fabT">$0</em><span class="fprog" aria-hidden="true"><i id="fabP"></i></span></button></div></div>
@@ -431,7 +454,7 @@ function aplicar(r){
   var c=leer(K_CAR)||{};CART={};
   Object.keys(c).forEach(function(k){if(P[k]&&c[k]>0)CART[k]=Math.min(c[k],P[k].disponible)});   // el carrito se ajusta al stock de hoy
   $('#nombre').textContent=r.nombre||'Distrisander Cosméticos';
-  var w=$('#who');w.hidden=false;w.textContent=r.vendedorId==='detal'?'Catálogo Detal':'Asesor: '+r.vendedor;   // en celular reemplaza al lema
+  pintarQuien();
   document.title=(r.nombre||'Distrisander Cosméticos');
   var ci=$('#cinta');ci.hidden=false;ci.innerHTML='Pedido mínimo <b>'+cop(r.pedidoMinimo||0)+'</b> · Precios con IVA incluido<span class="ancho"> · Stock al día</span>';
   render();
@@ -467,7 +490,7 @@ function slugMarca(m){return String(m||'').toLowerCase().normalize('NFD').replac
 function bannersHtml(){
   var bs=CAT.banners||[];if(!bs.length)return '';
   var h='<div class="banners"><div class="bn-track" id="bnT">';
-  bs.forEach(function(b){h+='<div class="bn">'+(b.imagen?'<img src="img/banners/'+esc(b.imagen)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(b.titulo)+'</span></div>'});
+  bs.forEach(function(b){h+='<div class="bn">'+(b.imagen?'<img src="img/banners/'+esc(b.imagen)+'" alt="" onerror="this.remove()">':'')+'<span>'+(b.motivo?'<em>'+esc(b.motivo)+'</em>':'')+esc(b.titulo)+'</span></div>'});
   h+='</div>';
   if(bs.length>1){h+='<div class="dots" id="dots"><button class="pausa" id="bnPausa" type="button" aria-pressed="false" aria-label="Pausar el cambio automático de banners"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1"/><rect x="8.6" y="1" width="3.4" height="12" rx="1"/></svg></button>';bs.forEach(function(_,i){h+='<button class="dot'+(i===0?' on':'')+'" type="button" data-i="'+i+'" aria-label="Ver banner '+(i+1)+' de '+bs.length+'"><i></i></button>'});h+='</div>'}
   return h+'</div>';
@@ -545,7 +568,11 @@ function filtrosHtml(){
     +grupo('Ordenar por',op('orden','','Como viene')+op('orden','menor','Precio: menor a mayor')+op('orden','mayor','Precio: mayor a menor')+op('orden','az','Nombre A–Z'))
     +'<div class="f-pie"><button type="button" class="sec" data-fa="limpiar">Limpiar</button><button type="button" class="add" data-fa="ver">'+(n?'Ver '+n+(n===1?' producto':' productos'):'Sin resultados')+'</button></div>';
 }
-function pintarTiposYGrids(){var c=$('#tipos');if(c)c.innerHTML=tiposHtml();filtrar()}
+function pintarTiposYGrids(){var c=$('#tipos');if(c)c.innerHTML=tiposHtml();filtrar();bordes()}
+/* En el celular las filas se deslizan: el borde se desvanece hacia donde quedan más opciones */
+function bordes(){document.querySelectorAll('#tb .chips').forEach(function(c){if(!c._b){c._b=1;c.addEventListener('scroll',function(){marcarBorde(c)},{passive:true})}marcarBorde(c)})}
+function marcarBorde(c){var max=c.scrollWidth-c.clientWidth;c.classList.toggle('izq',c.scrollLeft>4);c.classList.toggle('der',max-c.scrollLeft>4)}
+window.addEventListener('resize',bordes);
 function abrirFiltros(){hoja('Filtrar',filtrosHtml());HOJA='filtros'}
 function limpiarFiltros(){tipoSel='';FX={marca:'',precio:'',nov:'',orden:''}}
 function ajustarChipsMarca(){document.querySelectorAll('#chips .chip').forEach(function(c){c.hidden=!document.getElementById(c.dataset.m)})}
@@ -556,7 +583,7 @@ function grids(anim){
   CAT.marcas.forEach(function(m){
     var ps=ordenar(CAT.productos.filter(function(p){return p.marca===m.marca&&pasa(p)}));
     if(!ps.length)return;any=true;
-    h+='<section class="marca" id="'+idm(m)+'"><div class="mh"><img class="mlogo" src="img/marcas/'+slugMarca(m.marca)+'.png" alt="" onerror="this.remove()"><div class="mark">'+esc(m.marca.slice(0,2).toUpperCase())+'</div><div><h2>'+esc(m.marca)+'</h2>'+(m.descripcion?'<p>'+esc(m.descripcion)+'</p>':'')+'</div></div><div class="grid">'+ps.map(function(p,i){return cardHtml(p,anim?Math.min(i,12)*40:-1)}).join('')+'</div></section>';
+    h+='<section class="marca" id="'+idm(m)+'"><div class="mh"><img class="mlogo" src="img/marcas/'+slugMarca(m.marca)+'.png" alt="" onerror="this.remove()"><div class="mark">'+esc(m.marca.slice(0,2).toUpperCase())+'</div><div><h2>'+esc(m.marca)+'</h2>'+(/importad/i.test(m.marca)?'<span class="imp">Importados</span>':'')+(m.descripcion?'<p>'+esc(m.descripcion)+'</p>':'')+'</div></div><div class="grid">'+ps.map(function(p,i){return cardHtml(p,anim?Math.min(i,12)*40:-1)}).join('')+'</div></section>';
   });
   if(any)return h;
   return '<div class="empty">'+(CAT.productos.length?'No encontramos productos con ese filtro o búsqueda.<button class="sec" id="limpiarQ" type="button">Ver todo el catálogo</button>':'No hay productos disponibles en este momento.')+'</div>';
@@ -567,7 +594,7 @@ function render(){
   var tb=$('#tb');tb.hidden=false;tb.classList.remove('oculta');
   tb.innerHTML='<div class="wrap tbi"><div class="chips" id="chips">'+chips+'</div><div class="chips tipos" id="tipos" role="group" aria-label="Tipo de producto">'+tiposHtml()+'</div><input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar producto o tono" aria-label="Buscar" value="'+esc(filtro)+'"></div>';
   $('#app').innerHTML=bannersHtml()+'<div id="rep"></div><div id="grids">'+grids(!YA_ENTRO)+'</div><button type="button" class="como" id="comoFunciona">¿Cómo funciona este catálogo?</button>';YA_ENTRO=true;
-  ajustarChipsMarca();bannerAuto();fab();pintarRepetir();observar();medir();
+  ajustarChipsMarca();bannerAuto();fab();pintarRepetir();observar();medir();bordes();
 }
 function refresh(){$('#grids').innerHTML=grids();TOCADO='';ajustarChipsMarca();fab();pintarRepetir();observar()}
 
@@ -830,7 +857,7 @@ function exito(r,cli,pago,obs){
 var ESTADO={POR_APROBAR:'Por aprobar',APROBADO:'Aprobado',RECHAZADO:'Rechazado',ANULADO:'Anulado'};
 var LISTAS={1:'Precio Distribuidor',2:'Lista 1',3:'Lista 2',4:'Lista 3',5:'Precio Detal'};
 function hoja(titulo,html){HOJA='otra';$('#stit').textContent=titulo;$('#cuerpo').innerHTML=html;mostrarHoja()}
-var VERSION_CAT='2026.12.5',ACT_PEND=false,ACT_T=0;
+var VERSION_CAT='2026.12.6',ACT_PEND=false,ACT_T=0;
 /* ¿Hay una versión nueva del catálogo en GitHub? Solo se avisa a quien está en modo asesor (botón Actualizar con un punto). */
 /* Compara por números: como texto, «2026.12.10» parecía anterior a «2026.12.9». */
 function verNum(v){var a=String(v).split('.').map(Number);return (a[0]||0)*1e8+(a[1]||0)*1e4+(a[2]||0)}
@@ -844,35 +871,81 @@ function revisarActualizacion(forzar){
 }
 var INSTALADA=false;
 function estaInstalada(){return INSTALADA||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+var IV={ped:'<path d="M7 4h10v17H7zM10 9h4M10 13h4M10 17h2"/>',est:'<path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/>',enl:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',ref:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',inst:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',out:'<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>',candado:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+function icono(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IV[k]+'</svg>'}
+/* Arriba: «Asesor: X». Es la entrada discreta al modo vendedor (el candado) */
+function pintarQuien(){
+  var w=$('#who');if(!w||!CAT)return;
+  var detal=CAT.vendedorId==='detal';
+  w.hidden=false;w.disabled=detal||!!SES;
+  w.innerHTML=detal?'Catálogo Detal':'<span>Asesor: '+esc(CAT.vendedor)+'</span>'+(SES?'':icono('candado'));
+  if(!detal&&!SES)w.setAttribute('aria-label','Asesor: '+CAT.vendedor+'. Entrar al modo vendedor con PIN');else w.removeAttribute('aria-label');
+}
 function barraVend(){
-  var b=$('#vbar'),s=$('#soyAsesor');
-  if(!SES){b.hidden=true;b.innerHTML='';if(s)s.hidden=false;medir();return}
-  if(s)s.hidden=true;b.hidden=false;
-  b.innerHTML='<div class="wrap vb"><span><i>Asesor: </i><b>'+esc(SES.nombre||SES.usuario)+'</b></span><button data-v="out">Salir</button></div>'
-    +'<div class="wrap vb vb2"><button data-v="ped">Pedidos</button><button data-v="est">Estadísticas</button><button data-v="enl">Enlaces</button><button data-v="ref" class="'+(ACT_PEND?'hay':'')+'">Actualizar'+(ACT_PEND?' <span class="dotv" aria-label="hay una versión nueva"></span>':'')+'</button>'+(estaInstalada()?'':'<button data-v="inst">Instalar en tu celular</button>')+'</div>';
+  var b=$('#vbar');pintarQuien();
+  if(!SES){b.hidden=true;b.innerHTML='';medir();return}
+  b.hidden=false;
+  var nom=SES.nombre||SES.usuario,t=function(v,txt,extra){return '<button type="button" data-v="'+v+'"'+(extra||'')+'>'+icono(v)+'<span>'+txt+'</span>'+(v==='ref'&&ACT_PEND?'<span class="dotv" aria-label="hay una versión nueva"></span>':'')+'</button>'};
+  b.innerHTML='<div class="wrap vb"><span class="vav" aria-hidden="true">'+esc(nom.charAt(0).toUpperCase())+'</span><span class="vnom"><i>Modo vendedor</i><b>'+esc(nom)+'</b></span><button type="button" class="vsal" data-v="out">'+icono('out')+'<span>Salir</span></button></div>'
+    +'<div class="wrap vmenu">'+t('ped','Pedidos')+t('est','Estadísticas')+t('enl','Enlaces')+t('ref',ACT_PEND?'Versión nueva':'Actualizar',ACT_PEND?' class="hay"':'')+(estaInstalada()?'':t('inst','Instalar'))+'</div>';
   medir();
 }
+
+/* ——— Entrar como vendedor: teclado de PIN, como la pantalla de bloqueo del celular ——— */
+var PIN='';
 function loginVend(msg){
-  var pre=(CAT&&CAT.vendedorId&&CAT.vendedorId!=='detal')?CAT.vendedorId:'';
-  hoja('Soy asesor','<form class="fld" id="fLoginV" autocomplete="off">'+(msg?'<div class="warn">'+esc(msg)+'</div>':'')
-    +'<label>Tu código de asesor<input id="vU" value="'+esc(pre)+'" autocapitalize="off" autocomplete="username" placeholder="Ej. tatiana"></label>'
-    +'<label>PIN<input id="vP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="4 a 6 números"></label><div id="vE"></div>'
-    +'<button class="send" type="submit">Entrar</button><p class="note" style="text-align:center;margin-top:10px">Juan Carlos y Kevin entran por el <a href="https://distrisander.github.io/panel/">panel</a>.</p></form>');
+  if(!CAT||CAT.vendedorId==='detal'||$('#lock'))return;
+  PIN='';
+  var d=document.createElement('div');d.id='lock';d.className='lock';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','PIN de '+CAT.vendedor);
+  var k=function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'};
+  d.innerHTML='<div class="lock-c" tabindex="-1"><button type="button" class="lock-x" data-k="x" aria-label="Cerrar">✕</button>'
+    +'<div class="lock-av" aria-hidden="true">'+esc(CAT.vendedor.charAt(0).toUpperCase())+'</div><div class="lock-t">'+esc(CAT.vendedor)+'</div><div class="lock-s">Escribe tu PIN</div>'
+    +'<div class="lock-p" id="lockP" role="status"></div><div class="lock-e" id="lockE" role="alert">'+esc(msg||'')+'</div>'
+    +'<div class="lock-k">'+[1,2,3,4,5,6,7,8,9].map(k).join('')+'<button type="button" class="aux" data-k="b" aria-label="Borrar">⌫</button>'+k(0)+'<button type="button" class="ok" data-k="ok" aria-label="Entrar">✓</button></div></div>';
+  document.body.appendChild(d);document.documentElement.classList.add('bv-abierta');
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b){if(e.target===d)cerrarPin();return}
+    if(b.dataset.n!==undefined)teclaPin(b.dataset.n);else if(b.dataset.k==='b')teclaPin('Backspace');else if(b.dataset.k==='ok')teclaPin('Enter');else cerrarPin();
+  });
+  document.addEventListener('keydown',teclasPin);
+  pintarPin();d.querySelector('.lock-c').focus({preventScroll:true});
 }
-function enviarLogin(){
-  var u=val('vU').toLowerCase(),p=val('vP');
-  if(!u){marcarId('vU');return}
-  if(!/^\d{4,6}$/.test(p)){marcarId('vP');return}
-  var btn=document.querySelector('#fLoginV .send');btn.disabled=true;btn.textContent='Entrando…';
-  api('verificarPin',{usuario:u,pin:p}).then(function(r){
-    btn.disabled=false;btn.textContent='Entrar';
-    if(!r||!r.ok){$('#vE').innerHTML='<div class="warn">'+esc((r&&r.message)||'No se pudo entrar.')+'</div>';return}
-    if(r.rol!=='vendedor'){$('#vE').innerHTML='<div class="warn">Esta entrada es para asesores. Tú entras por el <a href="https://distrisander.github.io/panel/">panel</a>.</div>';return}
-    SES={token:r.token,usuario:r.usuario,nombre:(CAT&&CAT.vendedorId===r.usuario)?CAT.vendedor:r.usuario};
-    guardar(K_VEND,SES);barraVend();cerrar();setTimeout(function(){revisarActualizacion(true)},3000);aviso('Hola, '+(SES.nombre||SES.usuario)+'. Ya puedes ver tus pedidos y tus enlaces.');
-  }).catch(function(){btn.disabled=false;btn.textContent='Entrar';$('#vE').innerHTML='<div class="warn">No pudimos conectar. Revisa tu internet.</div>'});
+function teclasPin(e){
+  if(e.key==='Escape')return cerrarPin();
+  if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;     // el botón enfocado ya hace su clic
+  if(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Enter'){e.preventDefault();teclaPin(e.key)}
 }
-function marcarId(id){var el=document.getElementById(id);if(!el)return;el.classList.remove('mal');void el.offsetWidth;el.classList.add('mal');el.focus()}
+function teclaPin(t){
+  var d=$('#lock');if(!d||d.classList.contains('espera'))return;
+  if(t==='Enter')return enviarPin();
+  if(t==='Backspace')PIN=PIN.slice(0,-1);else if(PIN.length<6){PIN+=t;vibrar(8)}
+  $('#lockE').textContent='';pintarPin();
+}
+
+function pintarPin(){
+  var h='';for(var i=0;i<Math.max(4,PIN.length);i++)h+='<i'+(i<PIN.length?' class="on"':'')+'></i>';
+  var p=$('#lockP');p.innerHTML=h;p.setAttribute('aria-label',PIN.length+' números escritos');
+  var ok=$('#lock [data-k="ok"]');ok.disabled=PIN.length<4;
+}
+function cerrarPin(){var d=$('#lock');if(!d)return;PIN='';document.removeEventListener('keydown',teclasPin);d.remove();document.documentElement.classList.remove('bv-abierta')}
+function enviarPin(){
+  var d=$('#lock');if(!d||PIN.length<4)return;
+  d.classList.add('espera');$('#lockE').textContent='Entrando…';
+  var fallo=function(m){if(!$('#lock'))return;d.classList.remove('espera');PIN='';pintarPin();$('#lockE').textContent=m;d.classList.remove('mal');void d.offsetWidth;d.classList.add('mal')};
+  api('verificarPin',{usuario:CAT.vendedorId,pin:PIN}).then(function(r){
+    if(!r||!r.ok)return fallo((r&&r.message)||'No se pudo entrar.');
+    if(r.rol!=='vendedor')return fallo('Esta entrada es solo para vendedores.');
+    if(!$('#lock'))return;
+    SES={token:r.token,usuario:r.usuario,nombre:CAT.vendedor};marcarUsoV();
+    guardar(K_VEND,SES);cerrarPin();barraVend();window.scrollTo(0,0);setTimeout(function(){revisarActualizacion(true)},3000);aviso('Hola, '+SES.nombre+'. Ya estás en el modo vendedor.');
+  }).catch(function(){fallo('No pudimos conectar. Revisa tu internet.')});
+}
+
+/* Seguridad: el modo vendedor se cierra solo tras 10 minutos sin usarlo */
+var INACTIVO_MS=10*60000,K_ACT_V='ds_vend_act',T_USO=0;
+function marcarUsoV(){try{localStorage.setItem(K_ACT_V,String(Date.now()))}catch(e){}}
+function sinUsoV(){var t=0;try{t=Number(localStorage.getItem(K_ACT_V))||0}catch(e){}return !!t&&Date.now()-t>INACTIVO_MS}
+function cerrarPorInactividad(){if(!SES||!sinUsoV())return false;if(HOJA)cerrar();salirVend('El modo vendedor se cerró porque pasaron 10 minutos sin usarlo.');return true}
 function misEstadisticas(){
   hoja('Mis estadísticas','<div id="esCont" class="skl" role="status" aria-label="Cargando"><i></i><i></i><i></i></div>');
   api('misEstadisticas',{}).then(function(r){
@@ -931,14 +1004,17 @@ function misEnlaces(){
         +'<a class="sec" href="'+esc(u)+'&c=1" target="_blank" rel="noopener" style="margin-top:6px">Abrir (vista del cliente)</a></div>'}).join(''):'<div class="empty">Todavía no tienes enlaces. Pídele uno a Juan Carlos.</div>';
   }).catch(function(){$('#meLista').textContent='No pudimos conectar.'});
 }
-function salirVend(){api('cerrarSesion',{}).catch(function(){});SES=null;try{localStorage.removeItem(K_VEND)}catch(e){}barraVend();aviso('Saliste del modo asesor.')}
+function salirVend(msg){api('cerrarSesion',{}).catch(function(){});SES=null;try{localStorage.removeItem(K_VEND)}catch(e){}barraVend();aviso(typeof msg==='string'?msg:'Saliste del modo vendedor.')}
 try{SES=JSON.parse(localStorage.getItem(K_VEND)||'null')}catch(e){SES=null}
-if(/[?&]c=1(&|$)/.test(location.search))SES=null;   // «vista de cliente»: se ve el catálogo tal como lo ve el cliente (el asesor entra por «Soy asesor» al final)
+if(/[?&]c=1(&|$)/.test(location.search))SES=null;   // «vista de cliente»: se ve el catálogo tal como lo ve el cliente (el asesor entra tocando su nombre, arriba)
 barraVend();
-if(SES){api('miSesion',{}).catch(function(){});setTimeout(function(){revisarActualizacion(true)},4000)}
+if(SES&&!cerrarPorInactividad()){marcarUsoV();api('miSesion',{}).catch(function(){});setTimeout(function(){revisarActualizacion(true)},4000)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&SES)revisarActualizacion()});
 window.addEventListener('online',function(){if(SES)revisarActualizacion(true)});   // abrir el catálogo renueva la sesión del asesor: no vuelve a pedir el PIN si lo usa seguido
-$('#soyAsesor').addEventListener('click',function(){loginVend()});
+$('#who').addEventListener('click',function(){loginVend()});
+['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,function(){if(!SES||Date.now()-T_USO<5000)return;if(cerrarPorInactividad())return;T_USO=Date.now();marcarUsoV()},{passive:true,capture:true})});
+setInterval(cerrarPorInactividad,20000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')cerrarPorInactividad()});
 $('#vbar').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v==='ped')misPedidos();else if(b.dataset.v==='enl')misEnlaces();else if(b.dataset.v==='est')misEstadisticas();else if(b.dataset.v==='ref')refrescarCatalogo();else if(b.dataset.v==='inst')$('#instalar').click();else if(b.dataset.v==='out')salirVend()});
 
 $('#fabBtn').addEventListener('click',abrir);
@@ -967,7 +1043,7 @@ $('#cuerpo').addEventListener('click',function(e){          // hoja de filtros
 });
 $('#cuerpo').addEventListener('click',function(e){var f=e.target.closest('#qvF');if(f)f.classList.toggle('full')});
 $('#cuerpo').addEventListener('keydown',function(e){var f=e.target.closest&&e.target.closest('#qvF');if(f&&f===e.target&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.classList.toggle('full')}});
-$('#cuerpo').addEventListener('submit',function(e){e.preventDefault();if(e.target.id==='fLoginV')enviarLogin();else enviar()});
+$('#cuerpo').addEventListener('submit',function(e){e.preventDefault();enviar()});
 $('#cuerpo').addEventListener('input',function(e){if(e.target.id==='f_tel'){var d=e.target.value.replace(/\D/g,'').slice(0,10);if(d!==e.target.value)e.target.value=d}
   if(e.target.closest&&e.target.closest('#form')&&e.target.classList){e.target.classList.remove('mal');e.target.removeAttribute('aria-invalid');var f=e.target.parentNode&&e.target.parentNode.querySelector('.ferr');if(f)f.remove()}
   if(e.target.closest&&e.target.closest('#form')){clearTimeout(T_DR);T_DR=setTimeout(recordar,500)}});   // el formulario se guarda solo mientras se escribe
