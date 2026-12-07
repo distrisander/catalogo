@@ -126,7 +126,7 @@ button.chip{font-family:inherit;cursor:pointer;touch-action:manipulation}.chip[h
 /* Marcas y productos */
 section.marca{padding-top:26px;scroll-margin-top:calc(var(--vbh) + 14px)}
 @media(min-width:900px){section.marca{padding-top:36px;scroll-margin-top:calc(var(--vbh) + var(--tbh) + 14px)}}
-.mh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:14px}img[data-pub]:not([src]){display:none}
 .mh .mlogo{height:54px;width:auto;max-width:170px;object-fit:contain;flex:none}.mh .mlogo+.mark{display:none}
 .mh .mlogo~div h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.mh .imp{display:none}.mh .mlogo~div .imp{display:inline-block;margin-right:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
 .mh .mark{width:40px;height:40px;font-size:14px;border-color:var(--ink);color:var(--ink)}
@@ -269,7 +269,7 @@ footer{margin-top:44px;padding-block:28px;color:var(--mut);font-size:13px;text-a
 .lock-e{min-height:40px;font-size:14px;color:#f3c4bd;display:flex;align-items:center;justify-content:center}
 .lock-k{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:14px 22px}
 .lock-k button{width:72px;height:72px;border-radius:50%;border:0;background:#2b2820;color:#fff;font-size:28px;font-weight:500;transition:transform .1s,background .1s}
-.lock-k button:active{transform:scale(.94);background:#4a4332}.lock-k .aux{background:none;font-size:24px}.lock-k .ok{background:var(--gold);color:#111}.lock-k .ok:disabled{opacity:.3;cursor:default}
+.lock-k button:active{transform:scale(.94);background:#4a4332}.lock-k .aux{background:none;font-size:24px}
 .lock button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.lock.espera .lock-k{opacity:.5}
 .lock.mal .lock-p{animation:tiembla .35s}@keyframes tiembla{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @media(max-height:640px){.lock-av{display:none}.lock-k{grid-template-columns:repeat(3,62px);gap:10px 20px}.lock-k button{width:62px;height:62px;font-size:24px}}
@@ -487,10 +487,30 @@ function bienvenida(forzar){
 function label(p){return p.unidad_venta==='caja'?'Caja x'+p.por_caja+' unidades':''}   /* por unidad no se escribe: el precio ya dice «por unidad» */
 function tonoTxt(t){t=String(t==null?'':t).trim();return /^\d+$/.test(t)?'Tono '+t:titulo(t)}
 function slugMarca(m){return String(m||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+/* Imágenes subidas desde el panel («drive:…»): se piden al servidor una vez y quedan guardadas en el celular */
+function imgPanel(ref,cls){var x=/^drive:([\w-]+)$/.exec(String(ref||''));return x?'<img data-pub="'+x[1]+'" data-cls="'+cls+'" alt="">':''}
+var IMGS={};
+function pedirImagen(id){
+  if(IMGS[id])return IMGS[id];
+  var g='';try{g=localStorage.getItem('ds_img_'+id)||''}catch(e){}
+  return IMGS[id]=g?Promise.resolve(g):api('leerImagen',{id:id}).then(function(r){
+    if(!r||!r.ok||!/^data:image\//.test(r.datos||'')){delete IMGS[id];return ''}
+    try{localStorage.setItem('ds_img_'+id,r.datos)}catch(e){}
+    return r.datos}).catch(function(){delete IMGS[id];return ''});
+}
+function cargarImagenes(){
+  document.querySelectorAll('img[data-pub]:not([src])').forEach(function(im){
+    pedirImagen(im.dataset.pub).then(function(d){if(!d)return im.remove();if(im.dataset.cls)im.className=im.dataset.cls;im.src=d})});
+}
+/* Borra las imágenes que ya no se usan, para no llenar el celular */
+function limpiarImagenes(){
+  try{var usa={};(CAT.marcas||[]).map(function(m){return m.logo}).concat((CAT.banners||[]).map(function(b){return b.imagen})).forEach(function(r){var s=String(r||'');if(s.indexOf('drive:')===0)usa['ds_img_'+s.slice(6)]=1});
+    Object.keys(localStorage).forEach(function(k){if(k.indexOf('ds_img_')===0&&!usa[k])localStorage.removeItem(k)})}catch(e){}
+}
 function bannersHtml(){
   var bs=CAT.banners||[];if(!bs.length)return '';
   var h='<div class="banners"><div class="bn-track" id="bnT">';
-  bs.forEach(function(b){h+='<div class="bn">'+(b.imagen?'<img src="img/banners/'+esc(b.imagen)+'" alt="" onerror="this.remove()">':'')+'<span>'+(b.motivo?'<em>'+esc(b.motivo)+'</em>':'')+esc(b.titulo)+'</span></div>'});
+  bs.forEach(function(b){h+='<div class="bn">'+(/^drive:/.test(b.imagen||'')?imgPanel(b.imagen,''):b.imagen?'<img src="img/banners/'+esc(b.imagen)+'" alt="" onerror="this.remove()">':'')+'<span>'+(b.motivo?'<em>'+esc(b.motivo)+'</em>':'')+esc(b.titulo)+'</span></div>'});
   h+='</div>';
   if(bs.length>1){h+='<div class="dots" id="dots"><button class="pausa" id="bnPausa" type="button" aria-pressed="false" aria-label="Pausar el cambio automático de banners"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1"/><rect x="8.6" y="1" width="3.4" height="12" rx="1"/></svg></button>';bs.forEach(function(_,i){h+='<button class="dot'+(i===0?' on':'')+'" type="button" data-i="'+i+'" aria-label="Ver banner '+(i+1)+' de '+bs.length+'"><i></i></button>'});h+='</div>'}
   return h+'</div>';
@@ -583,7 +603,7 @@ function grids(anim){
   CAT.marcas.forEach(function(m){
     var ps=ordenar(CAT.productos.filter(function(p){return p.marca===m.marca&&pasa(p)}));
     if(!ps.length)return;any=true;
-    h+='<section class="marca" id="'+idm(m)+'"><div class="mh"><img class="mlogo" src="img/marcas/'+slugMarca(m.marca)+'.png" alt="" onerror="this.remove()"><div class="mark">'+esc(m.marca.slice(0,2).toUpperCase())+'</div><div><h2>'+esc(m.marca)+'</h2>'+(/importad/i.test(m.marca)?'<span class="imp">Importados</span>':'')+(m.descripcion?'<p>'+esc(m.descripcion)+'</p>':'')+'</div></div><div class="grid">'+ps.map(function(p,i){return cardHtml(p,anim?Math.min(i,12)*40:-1)}).join('')+'</div></section>';
+    h+='<section class="marca" id="'+idm(m)+'"><div class="mh">'+(imgPanel(m.logo,'mlogo')||'<img class="mlogo" src="img/marcas/'+slugMarca(m.marca)+'.png" alt="" onerror="this.remove()">')+'<div class="mark">'+esc(m.marca.slice(0,2).toUpperCase())+'</div><div><h2>'+esc(m.marca)+'</h2>'+(/importad/i.test(m.marca)?'<span class="imp">Importados</span>':'')+(m.descripcion?'<p>'+esc(m.descripcion)+'</p>':'')+'</div></div><div class="grid">'+ps.map(function(p,i){return cardHtml(p,anim?Math.min(i,12)*40:-1)}).join('')+'</div></section>';
   });
   if(any)return h;
   return '<div class="empty">'+(CAT.productos.length?'No encontramos productos con ese filtro o búsqueda.<button class="sec" id="limpiarQ" type="button">Ver todo el catálogo</button>':'No hay productos disponibles en este momento.')+'</div>';
@@ -594,9 +614,9 @@ function render(){
   var tb=$('#tb');tb.hidden=false;tb.classList.remove('oculta');
   tb.innerHTML='<div class="wrap tbi"><div class="chips" id="chips">'+chips+'</div><div class="chips tipos" id="tipos" role="group" aria-label="Tipo de producto">'+tiposHtml()+'</div><input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar producto o tono" aria-label="Buscar" value="'+esc(filtro)+'"></div>';
   $('#app').innerHTML=bannersHtml()+'<div id="rep"></div><div id="grids">'+grids(!YA_ENTRO)+'</div><button type="button" class="como" id="comoFunciona">¿Cómo funciona este catálogo?</button>';YA_ENTRO=true;
-  ajustarChipsMarca();bannerAuto();fab();pintarRepetir();observar();medir();bordes();
+  ajustarChipsMarca();bannerAuto();fab();pintarRepetir();observar();medir();bordes();limpiarImagenes();cargarImagenes();
 }
-function refresh(){$('#grids').innerHTML=grids();TOCADO='';ajustarChipsMarca();fab();pintarRepetir();observar()}
+function refresh(){$('#grids').innerHTML=grids();cargarImagenes();TOCADO='';ajustarChipsMarca();fab();pintarRepetir();observar()}
 
 /* ——— Barra superior (búsqueda y marcas), banner automático y marca activa ———
    Los eventos se conectan UNA sola vez al iniciar (antes se repetían en cada pintado y un toque en «Agregar» sumaba 2). */
@@ -857,7 +877,7 @@ function exito(r,cli,pago,obs){
 var ESTADO={POR_APROBAR:'Por aprobar',APROBADO:'Aprobado',RECHAZADO:'Rechazado',ANULADO:'Anulado'};
 var LISTAS={1:'Precio Distribuidor',2:'Lista 1',3:'Lista 2',4:'Lista 3',5:'Precio Detal'};
 function hoja(titulo,html){HOJA='otra';$('#stit').textContent=titulo;$('#cuerpo').innerHTML=html;mostrarHoja()}
-var VERSION_CAT='2026.12.6',ACT_PEND=false,ACT_T=0;
+var VERSION_CAT='2026.12.7',ACT_PEND=false,ACT_T=0;
 /* ¿Hay una versión nueva del catálogo en GitHub? Solo se avisa a quien está en modo asesor (botón Actualizar con un punto). */
 /* Compara por números: como texto, «2026.12.10» parecía anterior a «2026.12.9». */
 function verNum(v){var a=String(v).split('.').map(Number);return (a[0]||0)*1e8+(a[1]||0)*1e4+(a[2]||0)}
@@ -892,7 +912,7 @@ function barraVend(){
 }
 
 /* ——— Entrar como vendedor: teclado de PIN, como la pantalla de bloqueo del celular ——— */
-var PIN='';
+var PIN='',PIN_LARGO=4;     // los vendedores usan PIN de 4 números (gerente y administrador, 6, en el panel)
 function loginVend(msg){
   if(!CAT||CAT.vendedorId==='detal'||$('#lock'))return;
   PIN='';
@@ -901,35 +921,33 @@ function loginVend(msg){
   d.innerHTML='<div class="lock-c" tabindex="-1"><button type="button" class="lock-x" data-k="x" aria-label="Cerrar">✕</button>'
     +'<div class="lock-av" aria-hidden="true">'+esc(CAT.vendedor.charAt(0).toUpperCase())+'</div><div class="lock-t">'+esc(CAT.vendedor)+'</div><div class="lock-s">Escribe tu PIN</div>'
     +'<div class="lock-p" id="lockP" role="status"></div><div class="lock-e" id="lockE" role="alert">'+esc(msg||'')+'</div>'
-    +'<div class="lock-k">'+[1,2,3,4,5,6,7,8,9].map(k).join('')+'<button type="button" class="aux" data-k="b" aria-label="Borrar">⌫</button>'+k(0)+'<button type="button" class="ok" data-k="ok" aria-label="Entrar">✓</button></div></div>';
+    +'<div class="lock-k">'+[1,2,3,4,5,6,7,8,9].map(k).join('')+'<button type="button" class="aux" data-k="b" aria-label="Borrar">⌫</button>'+k(0)+'</div></div>';
   document.body.appendChild(d);document.documentElement.classList.add('bv-abierta');
   d.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b){if(e.target===d)cerrarPin();return}
-    if(b.dataset.n!==undefined)teclaPin(b.dataset.n);else if(b.dataset.k==='b')teclaPin('Backspace');else if(b.dataset.k==='ok')teclaPin('Enter');else cerrarPin();
+    if(b.dataset.n!==undefined)teclaPin(b.dataset.n);else if(b.dataset.k==='b')teclaPin('Backspace');else cerrarPin();
   });
   document.addEventListener('keydown',teclasPin);
   pintarPin();d.querySelector('.lock-c').focus({preventScroll:true});
 }
 function teclasPin(e){
   if(e.key==='Escape')return cerrarPin();
-  if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;     // el botón enfocado ya hace su clic
-  if(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Enter'){e.preventDefault();teclaPin(e.key)}
+  if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();teclaPin(e.key)}
 }
 function teclaPin(t){
   var d=$('#lock');if(!d||d.classList.contains('espera'))return;
-  if(t==='Enter')return enviarPin();
-  if(t==='Backspace')PIN=PIN.slice(0,-1);else if(PIN.length<6){PIN+=t;vibrar(8)}
+  if(t==='Backspace')PIN=PIN.slice(0,-1);else if(PIN.length<PIN_LARGO){PIN+=t;vibrar(8)}
   $('#lockE').textContent='';pintarPin();
+  if(PIN.length===PIN_LARGO)enviarPin();     // con el cuarto número entra, sin botón
 }
 
 function pintarPin(){
-  var h='';for(var i=0;i<Math.max(4,PIN.length);i++)h+='<i'+(i<PIN.length?' class="on"':'')+'></i>';
+  var h='';for(var i=0;i<PIN_LARGO;i++)h+='<i'+(i<PIN.length?' class="on"':'')+'></i>';
   var p=$('#lockP');p.innerHTML=h;p.setAttribute('aria-label',PIN.length+' números escritos');
-  var ok=$('#lock [data-k="ok"]');ok.disabled=PIN.length<4;
 }
 function cerrarPin(){var d=$('#lock');if(!d)return;PIN='';document.removeEventListener('keydown',teclasPin);d.remove();document.documentElement.classList.remove('bv-abierta')}
 function enviarPin(){
-  var d=$('#lock');if(!d||PIN.length<4)return;
+  var d=$('#lock');if(!d||PIN.length<PIN_LARGO)return;
   d.classList.add('espera');$('#lockE').textContent='Entrando…';
   var fallo=function(m){if(!$('#lock'))return;d.classList.remove('espera');PIN='';pintarPin();$('#lockE').textContent=m;d.classList.remove('mal');void d.offsetWidth;d.classList.add('mal')};
   api('verificarPin',{usuario:CAT.vendedorId,pin:PIN}).then(function(r){
